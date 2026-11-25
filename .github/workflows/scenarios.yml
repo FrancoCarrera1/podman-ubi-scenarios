@@ -1,0 +1,36 @@
+name: scenarios
+
+# Every scenario is set up, solved and verified on a fresh Ubuntu 24.04 VM,
+# which is the same base Killercoda's "ubuntu" backend uses.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  lint:
+    runs-on: ubuntu-24.04
+    outputs:
+      scenarios: ${{ steps.list.outputs.scenarios }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/check.py
+      - run: tools/sync-common.sh --check
+      - run: shellcheck -S error labctl tests/run.sh tools/*.sh [0-9][0-9]-*/*.sh tests/solutions/*/*.sh
+      - id: list
+        run: echo "scenarios=$(jq -c '[.items[].path]' structure.json)" >> "$GITHUB_OUTPUT"
+
+  test:
+    needs: lint
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        scenario: ${{ fromJson(needs.lint.outputs.scenarios) }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: podman version
+        run: podman --version && podman info --format '{{.Host.NetworkBackend}} cgroups={{.Host.CgroupsVersion}}'
+      - name: run ${{ matrix.scenario }}
+        run: sudo -E env "PATH=$PATH" tests/run.sh ${{ matrix.scenario }}

@@ -1,0 +1,5 @@
+.vagrant/
+*.tar
+*.log
+.DS_Store
+__pycache__/

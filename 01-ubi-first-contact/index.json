@@ -1,0 +1,14 @@
+{
+  "title": "First Contact with UBI",
+  "description": "Pull the Red Hat Universal Base Images, inspect them without pulling, and run throwaway containers",
+  "details": {
+    "intro": { "text": "intro.md", "background": "setup.sh", "foreground": "foreground.sh" },
+    "steps": [
+      { "title": "Pull the three core UBI variants", "text": "step1.md", "verify": "step1-verify.sh" },
+      { "title": "Inspect an image without pulling it", "text": "step2.md", "verify": "step2-verify.sh" },
+      { "title": "Run throwaway containers", "text": "step3.md", "verify": "step3-verify.sh" }
+    ],
+    "finish": { "text": "finish.md" }
+  },
+  "backend": { "imageid": "ubuntu" }
+}

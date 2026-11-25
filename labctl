@@ -1,0 +1,63 @@
+#!/bin/bash
+# labctl - run the Killercoda scenarios on any Linux box you own
+# (a Podman machine, your RHCE Vagrant VMs, a Fedora/RHEL/Alma/Ubuntu VM).
+#
+#   sudo ./labctl list                 list scenarios
+#   sudo ./labctl start 05             run setup, show the intro
+#   sudo ./labctl step 05 2            show step 2 (solution hidden)
+#   sudo ./labctl check 05 2           verify step 2
+#   sudo ./labctl solution 05 2        reveal the solution for step 2
+#   sudo ./labctl reset 05             remove everything the scenario created
+set -uo pipefail
+ROOT=$(cd "$(dirname "$0")" && pwd)
+b=$'\e[1m'; g=$'\e[32m'; r=$'\e[31m'; d=$'\e[2m'; o=$'\e[0m'
+
+die() { echo "${r}$*${o}" >&2; exit 1; }
+need_root() { [ "$(id -u)" = 0 ] || die "labctl runs scenarios as root, like Killercoda: use sudo ./labctl $*"; }
+resolve() {
+  local m; m=$(cd "$ROOT" && ls -d "$(printf '%02d' "$((10#${1:?scenario number}))")"-*/ 2>/dev/null | head -1)
+  [ -n "$m" ] || die "no scenario $1 (try: ./labctl list)"; echo "${m%/}"
+}
+# Render Killercoda markdown for a terminal: drop {{exec}}/{{copy}} markers,
+# hide the Solution <details> block unless asked for.
+render() {
+  local file=$1 mode=${2:-hide}
+  awk -v mode="$mode" '
+    /<details><summary>Solution<\/summary>/ { insol=1; if (mode=="hide") { print "(solution hidden: ./labctl solution ...)"; next } }
+    insol && /<\/details>/ { insol=0; if (mode=="hide") next }
+    mode=="hide" && insol { next }
+    mode=="only" && !insol { next }
+    { gsub(/\{\{(exec|copy)\}\}/, ""); gsub(/<\/?(details|summary)>/, ""); print }' "$file"
+}
+
+cmd=${1:-help}; shift || true
+case $cmd in
+  list)
+    jq -r '.items[] | "\(.path)\t\(.title)"' "$ROOT/structure.json" | while IFS=$'\t' read -r p t; do
+      printf "  %s  %s\n" "${p%%-*}" "${t#* - }"; done ;;
+  start)
+    need_root start; s=$(resolve "$1")
+    [ -f "$ROOT/$s/reset.sh" ] && bash "$ROOT/$s/reset.sh" >/dev/null 2>&1
+    echo "${d}running setup for $s ...${o}"
+    bash "$ROOT/$s/setup.sh" || die "setup failed"
+    echo; render "$ROOT/$s/intro.md"
+    echo; echo "${b}Next:${o} sudo ./labctl step ${s%%-*} 1" ;;
+  step)
+    s=$(resolve "$1"); n=${2:?step number}
+    render "$ROOT/$s/step$n.md" hide
+    echo; echo "${b}Check:${o} sudo ./labctl check ${s%%-*} $n" ;;
+  solution)
+    s=$(resolve "$1"); n=${2:?step number}; render "$ROOT/$s/step$n.md" only ;;
+  check)
+    need_root check; s=$(resolve "$1"); n=${2:?step number}
+    total=$(jq '.details.steps|length' "$ROOT/$s/index.json")
+    if (cd /root && bash "$ROOT/$s/step$n-verify.sh"); then
+      echo "${g}PASS step $n${o}"
+      if [ "$n" -lt "$total" ]; then echo "${b}Next:${o} sudo ./labctl step ${s%%-*} $((n+1))"
+      else echo; render "$ROOT/$s/finish.md"; fi
+    else echo "${r}NOT YET step $n${o}"; exit 1; fi ;;
+  reset)
+    need_root reset; s=$(resolve "$1")
+    [ -f "$ROOT/$s/reset.sh" ] && bash "$ROOT/$s/reset.sh"; echo "reset $s" ;;
+  *) sed -n '2,12p' "$0" | sed 's/^# \{0,1\}//' ;;
+esac
