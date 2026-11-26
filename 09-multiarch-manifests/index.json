@@ -1,0 +1,14 @@
+{
+  "title": "Multi-arch Manifests",
+  "description": "Build one image for amd64 and arm64 into a manifest list, push it to a registry and run each platform",
+  "details": {
+    "intro": { "text": "intro.md", "background": "setup.sh", "foreground": "foreground.sh" },
+    "steps": [
+      { "title": "Build for two platforms into a manifest list", "text": "step1.md", "verify": "step1-verify.sh" },
+      { "title": "Push the whole list to a registry", "text": "step2.md", "verify": "step2-verify.sh" },
+      { "title": "Inspect and run each platform", "text": "step3.md", "verify": "step3-verify.sh" }
+    ],
+    "finish": { "text": "finish.md" }
+  },
+  "backend": { "imageid": "ubuntu" }
+}

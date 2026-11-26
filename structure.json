@@ -1,1 +1,80 @@
-{ "items": [ { "path": "01-ubi-first-contact", "title": "01 - First Contact with UBI" } ] }
+{
+  "items": [
+    {
+      "path": "01-ubi-first-contact",
+      "title": "01 - First Contact with UBI"
+    },
+    {
+      "path": "02-container-lifecycle",
+      "title": "02 - Container Lifecycle"
+    },
+    {
+      "path": "03-ports-env-inspect",
+      "title": "03 - Ports, Env and Inspect"
+    },
+    {
+      "path": "04-volumes-and-mounts",
+      "title": "04 - Volumes and Mounts"
+    },
+    {
+      "path": "05-containerfile-basics",
+      "title": "05 - Containerfile Basics"
+    },
+    {
+      "path": "06-build-cache-and-context",
+      "title": "06 - Build Cache and Context"
+    },
+    {
+      "path": "07-multistage-to-micro",
+      "title": "07 - Multi-stage Builds to ubi-micro"
+    },
+    {
+      "path": "08-buildah-scripted",
+      "title": "08 - Scripted Builds with Buildah"
+    },
+    {
+      "path": "09-multiarch-manifests",
+      "title": "09 - Multi-arch Manifests"
+    },
+    {
+      "path": "10-private-registry-auth",
+      "title": "10 - Private Registry with TLS and Auth"
+    },
+    {
+      "path": "11-tags-digests-skopeo",
+      "title": "11 - Tags, Digests and Skopeo"
+    },
+    {
+      "path": "12-sign-and-verify",
+      "title": "12 - Sign and Verify Images"
+    },
+    {
+      "path": "13-pods-and-networks",
+      "title": "13 - Pods and Networks"
+    },
+    {
+      "path": "14-rootless-userns",
+      "title": "14 - Rootless Podman and User Namespaces"
+    },
+    {
+      "path": "15-quadlet-services",
+      "title": "15 - Quadlet Services"
+    },
+    {
+      "path": "16-kube-play",
+      "title": "16 - Kube YAML with podman kube play"
+    },
+    {
+      "path": "17-hardened-runtime",
+      "title": "17 - Hardened Container Runtime"
+    },
+    {
+      "path": "18-egress-allowlist-proxy",
+      "title": "18 - Egress Allow-list Proxy"
+    },
+    {
+      "path": "19-agent-sandbox-capstone",
+      "title": "19 - Capstone: Ship an Agent Sandbox"
+    }
+  ]
+}

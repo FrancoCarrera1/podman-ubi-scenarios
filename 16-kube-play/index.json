@@ -1,0 +1,14 @@
+{
+  "title": "Kube YAML with podman kube play",
+  "description": "Turn a running pod into Kubernetes YAML, play it back with a ConfigMap and a volume, and fix a broken multi-container YAML",
+  "details": {
+    "intro": { "text": "intro.md", "background": "setup.sh", "foreground": "foreground.sh" },
+    "steps": [
+      { "title": "From a running pod to YAML and back", "text": "step1.md", "verify": "step1-verify.sh" },
+      { "title": "Add a ConfigMap and a persistent volume", "text": "step2.md", "verify": "step2-verify.sh" },
+      { "title": "Fix a broken multi-container YAML", "text": "step3.md", "verify": "step3-verify.sh" }
+    ],
+    "finish": { "text": "finish.md" }
+  },
+  "backend": { "imageid": "ubuntu" }
+}

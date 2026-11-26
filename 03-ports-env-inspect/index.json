@@ -1,0 +1,14 @@
+{
+  "title": "Ports, Env and Inspect",
+  "description": "Publish a UBI httpd container on a host port, configure containers with environment variables, and query any detail with podman inspect and Go templates",
+  "details": {
+    "intro": { "text": "intro.md", "background": "setup.sh", "foreground": "foreground.sh" },
+    "steps": [
+      { "title": "Publish UBI httpd on a host port", "text": "step1.md", "verify": "step1-verify.sh" },
+      { "title": "Configure a container with env vars", "text": "step2.md", "verify": "step2-verify.sh" },
+      { "title": "Query anything with inspect --format", "text": "step3.md", "verify": "step3-verify.sh" }
+    ],
+    "finish": { "text": "finish.md" }
+  },
+  "backend": { "imageid": "ubuntu" }
+}

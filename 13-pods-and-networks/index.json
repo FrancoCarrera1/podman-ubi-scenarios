@@ -1,0 +1,14 @@
+{
+  "title": "Pods and Networks",
+  "description": "Name-based DNS on user-defined networks, an --internal network with no way out, and a pod whose containers share localhost",
+  "details": {
+    "intro": { "text": "intro.md", "background": "setup.sh", "foreground": "foreground.sh" },
+    "steps": [
+      { "title": "Reach a container by name on a user-defined network", "text": "step1.md", "verify": "step1-verify.sh" },
+      { "title": "Lock an agent into an internal network", "text": "step2.md", "verify": "step2-verify.sh" },
+      { "title": "Share localhost in a pod with a sidecar", "text": "step3.md", "verify": "step3-verify.sh" }
+    ],
+    "finish": { "text": "finish.md" }
+  },
+  "backend": { "imageid": "ubuntu" }
+}

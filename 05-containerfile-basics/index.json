@@ -1,0 +1,14 @@
+{
+  "title": "Containerfile Basics",
+  "description": "Write your first Containerfile on ubi-minimal: packages, OCI labels, WORKDIR, COPY --chown, a non-root USER, EXPOSE, and ENTRYPOINT vs CMD",
+  "details": {
+    "intro": { "text": "intro.md", "background": "setup.sh", "foreground": "foreground.sh" },
+    "steps": [
+      { "title": "Base image, packages and labels", "text": "step1.md", "verify": "step1-verify.sh" },
+      { "title": "Add the app as a non-root user", "text": "step2.md", "verify": "step2-verify.sh" },
+      { "title": "ENTRYPOINT vs CMD at run time", "text": "step3.md", "verify": "step3-verify.sh" }
+    ],
+    "finish": { "text": "finish.md" }
+  },
+  "backend": { "imageid": "ubuntu" }
+}

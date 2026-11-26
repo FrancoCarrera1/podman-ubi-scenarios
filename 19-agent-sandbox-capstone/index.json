@@ -1,0 +1,15 @@
+{
+  "title": "Capstone: Ship an Agent Sandbox",
+  "description": "Build the team's AI-agent sandbox image from UBI 10, push and sign it, enforce the signature, and run it behind the egress proxy with Quadlet, pinned by digest",
+  "details": {
+    "intro": { "text": "intro.md", "background": "setup.sh", "foreground": "foreground.sh" },
+    "steps": [
+      { "title": "Build the agent-sandbox image", "text": "step1.md", "verify": "step1-verify.sh" },
+      { "title": "Push, sign and enforce", "text": "step2.md", "verify": "step2-verify.sh" },
+      { "title": "Run it with Quadlet, pinned by digest", "text": "step3.md", "verify": "step3-verify.sh" },
+      { "title": "Prove it to the security review", "text": "step4.md", "verify": "step4-verify.sh" }
+    ],
+    "finish": { "text": "finish.md" }
+  },
+  "backend": { "imageid": "ubuntu" }
+}

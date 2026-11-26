@@ -1,0 +1,14 @@
+{
+  "title": "Build Cache and Context",
+  "description": "Keep secrets out of the build context, order layers for cache hits, and stamp versions with build args",
+  "details": {
+    "intro": { "text": "intro.md", "background": "setup.sh", "foreground": "foreground.sh" },
+    "steps": [
+      { "title": "Keep secrets out of the build context", "text": "step1.md", "verify": "step1-verify.sh" },
+      { "title": "Order layers for cache hits", "text": "step2.md", "verify": "step2-verify.sh" },
+      { "title": "Stamp the version with ARG and read the history", "text": "step3.md", "verify": "step3-verify.sh" }
+    ],
+    "finish": { "text": "finish.md" }
+  },
+  "backend": { "imageid": "ubuntu" }
+}

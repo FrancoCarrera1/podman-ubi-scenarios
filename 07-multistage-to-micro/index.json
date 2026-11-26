@@ -1,0 +1,14 @@
+{
+  "title": "Multi-stage Builds to ubi-micro",
+  "description": "Compile a static Go server in ubi10/go-toolset and ship only the binary on ubi10/ubi-micro",
+  "details": {
+    "intro": { "text": "intro.md", "background": "setup.sh", "foreground": "foreground.sh" },
+    "steps": [
+      { "title": "Write a two-stage Containerfile", "text": "step1.md", "verify": "step1-verify.sh" },
+      { "title": "Compare sizes and run it non-root", "text": "step2.md", "verify": "step2-verify.sh" },
+      { "title": "Move the image as an OCI archive", "text": "step3.md", "verify": "step3-verify.sh" }
+    ],
+    "finish": { "text": "finish.md" }
+  },
+  "backend": { "imageid": "ubuntu" }
+}

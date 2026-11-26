@@ -1,0 +1,14 @@
+{
+  "title": "Rootless Podman and User Namespaces",
+  "description": "Run containers as an unprivileged user, read the UID map, and fix bind-mount ownership with --userns=keep-id",
+  "details": {
+    "intro": { "text": "intro.md", "background": "setup.sh", "foreground": "foreground.sh" },
+    "steps": [
+      { "title": "Run a rootless container", "text": "step1.md", "verify": "step1-verify.sh" },
+      { "title": "Read the user namespace map", "text": "step2.md", "verify": "step2-verify.sh" },
+      { "title": "Bind mounts and --userns=keep-id", "text": "step3.md", "verify": "step3-verify.sh" }
+    ],
+    "finish": { "text": "finish.md" }
+  },
+  "backend": { "imageid": "ubuntu" }
+}

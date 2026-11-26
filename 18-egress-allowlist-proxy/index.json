@@ -1,0 +1,15 @@
+{
+  "title": "Egress Allow-list Proxy",
+  "description": "Build a squid 'doorman' from UBI 10, put an agent on an internal network, and let it out only to domains on the guest list",
+  "details": {
+    "intro": { "text": "intro.md", "background": "setup.sh", "foreground": "foreground.sh" },
+    "steps": [
+      { "title": "Build the doorman image", "text": "step1.md", "verify": "step1-verify.sh" },
+      { "title": "Wire two networks and start the proxy", "text": "step2.md", "verify": "step2-verify.sh" },
+      { "title": "Put an agent behind the proxy", "text": "step3.md", "verify": "step3-verify.sh" },
+      { "title": "Add a guest without restarting", "text": "step4.md", "verify": "step4-verify.sh" }
+    ],
+    "finish": { "text": "finish.md" }
+  },
+  "backend": { "imageid": "ubuntu" }
+}

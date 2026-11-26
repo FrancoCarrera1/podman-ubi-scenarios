@@ -34,7 +34,10 @@ SOLUTION_RE = re.compile(
 dirs = sorted(p.name for p in ROOT.iterdir() if p.is_dir() and re.match(r"\d\d-", p.name))
 structure = json.loads((ROOT / "structure.json").read_text())
 listed = [i["path"] for i in structure["items"]]
-if listed != dirs:
+only = sys.argv[1:]  # e.g. `tools/check.py 05 06` lints just those, skipping the structure check
+if only:
+    dirs = [d for d in dirs if d[:2] in only]
+elif listed != dirs:
     err(f"structure.json paths {listed} != scenario dirs {dirs}")
 
 for d in dirs:

@@ -1,0 +1,14 @@
+{
+  "title": "Scripted Builds with Buildah",
+  "description": "Build images without a Containerfile using buildah from/run/copy/config/commit and buildah mount",
+  "details": {
+    "intro": { "text": "intro.md", "background": "setup.sh", "foreground": "foreground.sh" },
+    "steps": [
+      { "title": "Assemble a working container", "text": "step1.md", "verify": "step1-verify.sh" },
+      { "title": "Configure and commit the image", "text": "step2.md", "verify": "step2-verify.sh" },
+      { "title": "Mount a micro image and count layers", "text": "step3.md", "verify": "step3-verify.sh" }
+    ],
+    "finish": { "text": "finish.md" }
+  },
+  "backend": { "imageid": "ubuntu" }
+}

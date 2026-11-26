@@ -1,0 +1,14 @@
+{
+  "title": "Tags, Digests and Skopeo",
+  "description": "Tag releases the way a team registry needs them, pin by digest, mirror a base image with skopeo and delete a bad release",
+  "details": {
+    "intro": { "text": "intro.md", "background": "setup.sh", "foreground": "foreground.sh" },
+    "steps": [
+      { "title": "Push one release under three tags", "text": "step1.md", "verify": "step1-verify.sh" },
+      { "title": "Scope the insecure registry and pin by digest", "text": "step2.md", "verify": "step2-verify.sh" },
+      { "title": "Mirror a base image and retire a bad release", "text": "step3.md", "verify": "step3-verify.sh" }
+    ],
+    "finish": { "text": "finish.md" }
+  },
+  "backend": { "imageid": "ubuntu" }
+}

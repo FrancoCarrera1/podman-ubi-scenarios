@@ -1,0 +1,14 @@
+{
+  "title": "Private Registry with TLS and Auth",
+  "description": "Run registry:2 as a Harbor stand-in with your own CA, TLS and htpasswd auth, trust it properly, log in and push a team image",
+  "details": {
+    "intro": { "text": "intro.md", "background": "setup.sh", "foreground": "foreground.sh" },
+    "steps": [
+      { "title": "Create a CA, a server certificate and an htpasswd file", "text": "step1.md", "verify": "step1-verify.sh" },
+      { "title": "Run the registry, trust its CA and log in", "text": "step2.md", "verify": "step2-verify.sh" },
+      { "title": "Push a team image and read it back with credentials", "text": "step3.md", "verify": "step3-verify.sh" }
+    ],
+    "finish": { "text": "finish.md" }
+  },
+  "backend": { "imageid": "ubuntu" }
+}

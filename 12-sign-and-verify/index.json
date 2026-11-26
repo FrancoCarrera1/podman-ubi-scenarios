@@ -1,0 +1,14 @@
+{
+  "title": "Sign and Verify Images",
+  "description": "Sign images with sigstore keys using only podman and skopeo, store signatures in the registry, and enforce them with a scoped policy.json",
+  "details": {
+    "intro": { "text": "intro.md", "background": "setup.sh", "foreground": "foreground.sh" },
+    "steps": [
+      { "title": "Create a signing key and point Podman at sigstore attachments", "text": "step1.md", "verify": "step1-verify.sh" },
+      { "title": "Push a signed image, and an unsigned one", "text": "step2.md", "verify": "step2-verify.sh" },
+      { "title": "Require signatures for this registry only", "text": "step3.md", "verify": "step3-verify.sh" }
+    ],
+    "finish": { "text": "finish.md" }
+  },
+  "backend": { "imageid": "ubuntu" }
+}

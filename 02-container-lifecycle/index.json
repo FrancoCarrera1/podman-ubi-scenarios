@@ -1,0 +1,14 @@
+{
+  "title": "Container Lifecycle",
+  "description": "Run detached containers, follow their logs, exec into them, copy files in and out, and control restarts and cleanup",
+  "details": {
+    "intro": { "text": "intro.md", "background": "setup.sh", "foreground": "foreground.sh" },
+    "steps": [
+      { "title": "Run a detached container and read its logs", "text": "step1.md", "verify": "step1-verify.sh" },
+      { "title": "Exec into it and copy files in and out", "text": "step2.md", "verify": "step2-verify.sh" },
+      { "title": "Restart policies and clean removal", "text": "step3.md", "verify": "step3-verify.sh" }
+    ],
+    "finish": { "text": "finish.md" }
+  },
+  "backend": { "imageid": "ubuntu" }
+}

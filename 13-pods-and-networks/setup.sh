@@ -1,0 +1,26 @@
+#!/bin/bash
+set -uo pipefail
+# >>> bootstrap (managed by tools/sync-common.sh -- edit _common/bootstrap.sh, not this copy)
+export DEBIAN_FRONTEND=noninteractive
+_lab_need=0
+for _b in podman skopeo buildah jq curl; do command -v "$_b" >/dev/null 2>&1 || _lab_need=1; done
+if [ "$_lab_need" = 1 ]; then
+  echo "Installing podman toolchain..."
+  if command -v apt-get >/dev/null 2>&1; then
+    apt-get update -qq && apt-get install -y -qq podman skopeo buildah jq curl uidmap >/dev/null
+  elif command -v dnf >/dev/null 2>&1; then
+    dnf install -y -q podman skopeo buildah jq curl
+  fi
+fi
+# lab_pull IMAGE...   pull images that are not already present (quietly)
+lab_pull() { for _i in "$@"; do podman image exists "$_i" || podman pull -q "$_i" >/dev/null; done; }
+# lab_ready           signal the Killercoda foreground script that setup finished
+lab_ready() { touch /tmp/.lab-ready; echo "Lab ready."; }
+rm -f /tmp/.lab-ready
+# <<< bootstrap
+L=/root/labs/13
+mkdir -p "$L/www"
+echo "backend-13 OK: hello from httpd-24" > "$L/www/index.html"
+chmod 755 "$L" "$L/www"; chmod 644 "$L/www/index.html"   # httpd-24 runs as UID 1001
+lab_pull registry.access.redhat.com/ubi10/httpd-24:latest registry.access.redhat.com/ubi10/ubi-minimal:latest
+lab_ready

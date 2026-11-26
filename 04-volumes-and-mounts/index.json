@@ -1,0 +1,14 @@
+{
+  "title": "Volumes and Mounts",
+  "description": "Keep data across container replacement with named volumes, share host directories with SELinux-aware and read-only bind mounts, and back volumes up with export/import",
+  "details": {
+    "intro": { "text": "intro.md", "background": "setup.sh", "foreground": "foreground.sh" },
+    "steps": [
+      { "title": "Data that survives the container", "text": "step1.md", "verify": "step1-verify.sh" },
+      { "title": "Bind mounts: :Z and read-only", "text": "step2.md", "verify": "step2-verify.sh" },
+      { "title": "Back up and restore a volume", "text": "step3.md", "verify": "step3-verify.sh" }
+    ],
+    "finish": { "text": "finish.md" }
+  },
+  "backend": { "imageid": "ubuntu" }
+}

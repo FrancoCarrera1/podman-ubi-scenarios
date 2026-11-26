@@ -1,0 +1,15 @@
+{
+  "title": "Hardened Container Runtime",
+  "description": "Run an agent-style container with a read-only root, no capabilities, no new privileges, a non-root user, resource limits and, finally, no network at all",
+  "details": {
+    "intro": { "text": "intro.md", "background": "setup.sh", "foreground": "foreground.sh" },
+    "steps": [
+      { "title": "Lock the filesystem", "text": "step1.md", "verify": "step1-verify.sh" },
+      { "title": "Drop identity and privileges", "text": "step2.md", "verify": "step2-verify.sh" },
+      { "title": "Cap memory, CPU and processes", "text": "step3.md", "verify": "step3-verify.sh" },
+      { "title": "Go fully offline", "text": "step4.md", "verify": "step4-verify.sh" }
+    ],
+    "finish": { "text": "finish.md" }
+  },
+  "backend": { "imageid": "ubuntu" }
+}
