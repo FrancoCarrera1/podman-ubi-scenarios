@@ -4,7 +4,8 @@ As **student**, in `~/.config/containers/systemd/`:
 
 1. Create `lab15.network`: a `[Network]` section is enough (a `Label=` is a nice touch).
 2. Create `lab15-web.container` that:
-   - runs `registry.access.redhat.com/ubi10/httpd-24:latest` as container `lab15-web`
+   - runs `registry.access.redhat.com/ubi10/python-312-minimal:latest` as container `lab15-web`, with
+     `Exec=python3 -m http.server 8080 --directory /var/www/html` (a tiny static web server)
    - joins the network from `lab15.network` (`Network=lab15.network`)
    - publishes host port `9580` to the container's `8080`
    - mounts `%h/labs/15/html` at `/var/www/html` (with `:Z`; `%h` is your home)
@@ -46,7 +47,8 @@ Description=Lab 15 web server (rootless Quadlet)
 
 [Container]
 ContainerName=lab15-web
-Image=registry.access.redhat.com/ubi10/httpd-24:latest
+Image=registry.access.redhat.com/ubi10/python-312-minimal:latest
+Exec=python3 -m http.server 8080 --directory /var/www/html
 Network=lab15.network
 PublishPort=9580:8080
 Volume=%h/labs/15/html:/var/www/html:Z

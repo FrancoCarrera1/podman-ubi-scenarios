@@ -1,6 +1,6 @@
 {
   "title": "Quadlet Services",
-  "description": "Run a rootless UBI httpd container as a systemd user service with Quadlet, keep it alive after logout, and watch systemd restart it",
+  "description": "Run a rootless UBI web server container as a systemd user service with Quadlet, keep it alive after logout, and watch systemd restart it",
   "details": {
     "intro": { "text": "intro.md", "background": "setup.sh", "foreground": "foreground.sh" },
     "steps": [

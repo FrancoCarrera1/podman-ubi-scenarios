@@ -12,7 +12,8 @@ Description=Lab 15 web server (rootless Quadlet)
 
 [Container]
 ContainerName=lab15-web
-Image=registry.access.redhat.com/ubi10/httpd-24:latest
+Image=registry.access.redhat.com/ubi10/python-312-minimal:latest
+Exec=python3 -m http.server 8080 --directory /var/www/html
 Network=lab15.network
 PublishPort=9580:8080
 Volume=%h/labs/15/html:/var/www/html:Z

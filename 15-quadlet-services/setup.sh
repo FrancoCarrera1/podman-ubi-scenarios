@@ -67,8 +67,8 @@ if ! as_student podman unshare true >/dev/null 2>&1; then
   fi
   as_student podman system migrate >/dev/null 2>&1
 fi
-as_student podman image exists registry.access.redhat.com/ubi10/httpd-24:latest \
-  || as_student podman pull -q registry.access.redhat.com/ubi10/httpd-24:latest >/dev/null
+as_student podman image exists registry.access.redhat.com/ubi10/python-312-minimal:latest \
+  || as_student podman pull -q registry.access.redhat.com/ubi10/python-312-minimal:latest >/dev/null
 
 if [ "$linger_before" != yes ]; then
   loginctl disable-linger student
