@@ -14,7 +14,7 @@ only way out.
 | `policy.json` entry for `localhost:9900` | an entry for `harbor.example.com/sandbox` requiring `sigstoreSigned`, **plus** Harbor's own signature enforcement on the project, so unsigned images can't be pulled at all |
 | (not in the lab) | **Trivy** in Harbor: scan on push, and block pulls above a severity threshold |
 | `Image=...@sha256:...` in the Quadlet file | the same: version bumps arrive as a reviewed change to the digest |
-| `capstone-proxy` + allow-list directory | the doorman. The allow-list lives in git and is reloaded with `squid -k reconfigure`. |
+| `capstone-proxy` + allow-list directory | the doorman. The allow-list lives in git and is reloaded with `podman kill --signal HUP capstone-proxy`. |
 | this VM | a dedicated Podman VM. On Macs that's a `podman machine` created with explicit `-v` mounts (only a projects directory), so the default `/Users` share is gone. |
 | `capstone-agent` | one per developer. T3, Claude Code or Codex run inside it via `podman exec -it capstone-agent ...` |
 | `capstone-workspace` volume | the developer's checkout. The agent commits, and a human reviews and pushes. |

@@ -8,7 +8,7 @@ You built a doorman from UBI 10 and proved that the agent can only leave through
 | One way out | `egress-proxy` is the only container on both networks |
 | Guest list | `acl ... dstdomain "file"` + `http_access allow` + `deny all` (first match wins) |
 | Audit trail | `access_log stdio:/dev/stdout` → `podman logs egress-proxy` |
-| Live changes | a bind-mounted **directory** + `squid -k reconfigure` |
+| Live changes | a bind-mounted **directory** + `podman kill --signal HUP` |
 | The doorman itself | non-root `squid` user, `--read-only`, `--cap-drop=ALL` |
 
 **Why it matters for agent sandboxes:** this is the team's design in miniature, a
@@ -27,6 +27,6 @@ podman run -d --name egress-proxy --network sandbox-egress --network sandbox-int
   -v /root/labs/18/proxy/allowlist:/etc/squid/allowlist:ro,Z localhost/egress-proxy:1.0
 podman run -d --name agent --network sandbox-internal \
   -e HTTPS_PROXY=http://egress-proxy:3128 -e https_proxy=http://egress-proxy:3128 ...
-podman exec egress-proxy squid -k reconfigure          # after editing the allow-list
+podman kill --signal HUP egress-proxy                  # reload after editing the allow-list
 podman logs egress-proxy | grep TCP_DENIED              # who tried to go where
 ```

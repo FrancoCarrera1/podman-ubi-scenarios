@@ -33,4 +33,4 @@ jobs:
       - name: podman version
         run: podman --version && podman info --format '{{.Host.NetworkBackend}} cgroups={{.Host.CgroupsVersion}}'
       - name: run ${{ matrix.scenario }}
-        run: sudo -E env "PATH=$PATH" tests/run.sh ${{ matrix.scenario }}
+        run: sudo env "PATH=$PATH" tests/run.sh ${{ matrix.scenario }}

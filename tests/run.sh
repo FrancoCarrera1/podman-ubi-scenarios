@@ -4,6 +4,8 @@
 # Usage: sudo tests/run.sh 05            (or the full dir name)
 #        sudo KEEP=1 tests/run.sh 05     (leave the lab in place afterwards)
 set -uo pipefail
+# A root shell must not carry a desktop/CI user's session env (it leaks into student's podman/systemd).
+unset XDG_RUNTIME_DIR XDG_CONFIG_HOME XDG_DATA_HOME XDG_CACHE_HOME XDG_STATE_HOME DBUS_SESSION_BUS_ADDRESS
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 [ "$(id -u)" = 0 ] || { echo "run as root (sudo)"; exit 2; }
 dir=$(cd "$ROOT" && ls -d "${1:?scenario number}"*/ 2>/dev/null | head -1); dir=${dir%/}

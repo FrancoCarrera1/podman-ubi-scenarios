@@ -9,6 +9,8 @@
 #   sudo ./labctl solution 05 2        reveal the solution for step 2
 #   sudo ./labctl reset 05             remove everything the scenario created
 set -uo pipefail
+# A root shell must not carry a desktop/CI user's session env (it leaks into student's podman/systemd).
+unset XDG_RUNTIME_DIR XDG_CONFIG_HOME XDG_DATA_HOME XDG_CACHE_HOME XDG_STATE_HOME DBUS_SESSION_BUS_ADDRESS
 ROOT=$(cd "$(dirname "$0")" && pwd)
 b=$'\e[1m'; g=$'\e[32m'; r=$'\e[31m'; d=$'\e[2m'; o=$'\e[0m'
 

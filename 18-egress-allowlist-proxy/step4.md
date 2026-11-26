@@ -21,11 +21,14 @@ The allow-list directory is bind-mounted, so editing
 immediately. Squid, however, reads it only at start-up and on reconfigure:
 
 ```
-podman exec egress-proxy squid -k reconfigure
+podman kill --signal HUP egress-proxy
 ```
 
-`squid -k` finds the running Squid through the PID file (`/tmp/squid.pid`).
-`podman kill --signal HUP egress-proxy` works as well.
+`SIGHUP` is Squid's "reconfigure" signal. Sending it from the host needs nothing
+inside the proxy. You may see `podman exec egress-proxy squid -k reconfigure` in guides;
+on hardened hosts (Ubuntu's AppArmor profile, all capabilities dropped) that fails with
+`failed to send signal 1 ... Permission denied`, because the exec'd process is not
+allowed to signal the container's PID 1.
 
 Keep the list as narrow as you can. Every allowed host that **accepts uploads** is a
 possible way to exfiltrate data. An injected prompt could include an attacker's token,
@@ -42,7 +45,7 @@ cat >> /root/labs/18/proxy/allowlist/domains.txt <<'EOF'
 # GitHub REST API (read issues and PRs)
 api.github.com
 EOF
-podman exec egress-proxy squid -k reconfigure
+podman kill --signal HUP egress-proxy
 sleep 2
 
 podman exec sandboxed-agent curl -sS -o /dev/null -w 'after: CONNECT %{http_connect}, HTTP %{http_code}\n' https://api.github.com/
