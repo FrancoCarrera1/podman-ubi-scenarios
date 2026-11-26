@@ -30,6 +30,14 @@ jobs:
         scenario: ${{ fromJson(needs.lint.outputs.scenarios) }}
     steps:
       - uses: actions/checkout@v4
+      - name: scrub runner-user session env
+        # GitHub's image exports the runner user's XDG_* paths system-wide; PAM would hand them
+        # to student's systemd user manager (Quadlet then scans /home/runner/.config).
+        # Killercoda VMs don't have these, so remove them to match.
+        run: |
+          grep -rH XDG_ /etc/environment /etc/environment.d /etc/security/pam_env.conf 2>/dev/null || true
+          sudo sed -i '/XDG_/d' /etc/environment
+          sudo find /etc/environment.d -type f -exec sed -i '/XDG_/d' {} + 2>/dev/null || true
       - name: podman version
         run: podman --version && podman info --format '{{.Host.NetworkBackend}} cgroups={{.Host.CgroupsVersion}}'
       - name: run ${{ matrix.scenario }}
