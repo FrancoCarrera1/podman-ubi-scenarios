@@ -12,7 +12,7 @@ LABEL org.opencontainers.image.title="agent-sandbox" \
       org.opencontainers.image.description="Sandbox for AI coding agents: UBI 10, Node.js, git, jq, non-root" \
       org.opencontainers.image.source="https://git.example.com/platform/agent-sandbox"
 
-RUN microdnf install -y --nodocs nodejs nodejs-npm git-core jq shadow-utils \
+RUN microdnf install -y --nodocs nodejs npm git-core jq shadow-utils \
  && useradd --uid 1000 --create-home agent \
  && mkdir -p /workspace && chown agent:agent /workspace \
  && microdnf clean all

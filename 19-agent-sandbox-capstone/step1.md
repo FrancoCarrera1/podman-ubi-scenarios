@@ -4,7 +4,7 @@ Write `/root/labs/19/agent/Containerfile` and build it as
 **`localhost:9900/sandbox/agent-sandbox:1.0.0`**:
 
 - `FROM registry.access.redhat.com/ubi10/ubi-minimal`
-- install `nodejs`, `nodejs-npm`, `git-core` and `jq` (all from the free UBI 10 repos)
+- install `nodejs`, `npm`, `git-core` and `jq` (all from the free UBI 10 repos)
 - create a user **`agent`** with UID **1000** and a home directory, and a
   **`/workspace`** directory owned by `agent`
 - OCI labels `org.opencontainers.image.title`, `.version` (= `1.0.0`), `.description`,
@@ -20,7 +20,7 @@ Check that the image runs as `agent` and that `node`, `npm`, `git` and `jq` work
 <details><summary>Hint</summary>
 
 `ubi-minimal` doesn't include `useradd`. Install `shadow-utils` in the same `RUN` layer.
-On RHEL 10, `npm` is packaged separately as `nodejs-npm`.
+On RHEL 10, `npm` is packaged separately as `npm`.
 
 `ARG` values are visible to the `RUN` lines below them as environment variables.
 `RUN if [ "$INSTALL_AGENT_CLIS" = "true" ]; then ...; fi` is a no-op when the argument
@@ -54,7 +54,7 @@ LABEL org.opencontainers.image.title="agent-sandbox" \
       org.opencontainers.image.description="Sandbox for AI coding agents: UBI 10, Node.js, git, jq, non-root" \
       org.opencontainers.image.source="https://git.example.com/platform/agent-sandbox"
 
-RUN microdnf install -y --nodocs nodejs nodejs-npm git-core jq shadow-utils \
+RUN microdnf install -y --nodocs nodejs npm git-core jq shadow-utils \
  && useradd --uid 1000 --create-home agent \
  && mkdir -p /workspace && chown agent:agent /workspace \
  && microdnf clean all
