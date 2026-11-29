@@ -115,6 +115,16 @@ for the labs so they don't clutter your everyday one:
   regularly). Rerun the scenario 10-12 commands against a real Harbor: projects, robot
   accounts, signatures, and Trivy scans.
 
+## Troubleshooting
+
+**`Fatal glibc error: CPU does not support x86-64-v3`**: UBI 10 (like RHEL 10) is compiled for
+x86-64-v3, so it needs AVX2. Every UBI 10 binary fails this way on an older x86 CPU, or on a VM
+whose virtual CPU hides those features (for example a generic `qemu64`/`x86-64-v2` CPU type, or
+VMware EVC set below Haswell). Setup prints a warning when it detects this. Fix it by giving the
+VM the host CPU type (`-cpu host`, "host-passthrough", or Proxmox CPU type `host`) or by using
+a newer machine. On Apple Silicon, scenario 09's amd64 builds already run under QEMU with a CPU
+that supports v3.
+
 ## How it's tested
 
 The [scenarios workflow](.github/workflows/scenarios.yml) lints every scenario. It checks

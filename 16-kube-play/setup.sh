@@ -12,6 +12,19 @@ if [ "$_lab_need" = 1 ]; then
     dnf install -y -q podman skopeo buildah jq curl
   fi
 fi
+# UBI 10 is built for x86-64-v3 (AVX2 etc.). On an older or masked x86 CPU every UBI 10
+# binary dies with "Fatal glibc error: CPU does not support x86-64-v3": say so up front.
+rm -f /tmp/.lab-cpu-warning
+if [ "$(uname -m)" = x86_64 ]; then
+  for _f in avx2 bmi2 fma movbe; do
+    grep -qw "$_f" /proc/cpuinfo || { cat > /tmp/.lab-cpu-warning <<'W'
+WARNING: this machine's CPU does not support x86-64-v3 (no AVX2/BMI2/FMA/MOVBE).
+UBI 10 images will fail with "Fatal glibc error: CPU does not support x86-64-v3".
+Use a newer host (Haswell or later; on a VM, set the CPU type to "host"), or run on Apple Silicon.
+W
+      cat /tmp/.lab-cpu-warning >&2; break; }
+  done
+fi
 # lab_pull IMAGE...   pull images that are not already present (quietly)
 lab_pull() { for _i in "$@"; do podman image exists "$_i" || podman pull -q "$_i" >/dev/null; done; }
 # lab_ready           signal the Killercoda foreground script that setup finished
