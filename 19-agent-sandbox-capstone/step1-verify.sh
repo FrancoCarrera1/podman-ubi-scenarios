@@ -2,7 +2,7 @@
 img=localhost:9900/sandbox/agent-sandbox:1.0.0
 podman image exists $img || { echo "Image $img not built yet"; exit 1; }
 lbl() { podman image inspect $img --format "{{index .Labels \"$1\"}}"; }
-[ "$(lbl name)" = ubi10/ubi-minimal ] || { echo "Build FROM registry.access.redhat.com/ubi10/ubi-minimal"; exit 1; }
+case "$(lbl name)" in ubi10/ubi-minimal|ubi9/ubi-minimal) ;; *) false;; esac || { echo "Build FROM registry.access.redhat.com/ubi10/ubi-minimal"; exit 1; }
 for k in title version description source; do
   [ -n "$(lbl org.opencontainers.image.$k)" ] || { echo "Missing label org.opencontainers.image.$k"; exit 1; }
 done

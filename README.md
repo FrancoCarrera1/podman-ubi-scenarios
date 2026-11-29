@@ -117,13 +117,19 @@ for the labs so they don't clutter your everyday one:
 
 ## Troubleshooting
 
-**`Fatal glibc error: CPU does not support x86-64-v3`**: UBI 10 (like RHEL 10) is compiled for
-x86-64-v3, so it needs AVX2. Every UBI 10 binary fails this way on an older x86 CPU, or on a VM
-whose virtual CPU hides those features (for example a generic `qemu64`/`x86-64-v2` CPU type, or
-VMware EVC set below Haswell). Setup prints a warning when it detects this. Fix it by giving the
-VM the host CPU type (`-cpu host`, "host-passthrough", or Proxmox CPU type `host`) or by using
-a newer machine. On Apple Silicon, scenario 09's amd64 builds already run under QEMU with a CPU
-that supports v3.
+**`Fatal glibc error: CPU does not support x86-64-v3`**: UBI 10, like RHEL 10, is compiled for
+x86-64-v3, so it needs AVX2. Some Killercoda hosts, and VMs with a generic CPU type
+(`qemu64`/`x86-64-v2`, or VMware EVC below Haswell), don't have it. Every scenario's setup
+detects this and turns on a **UBI 9 fallback**: a `registries.conf.d` rewrite that serves each
+`registry.access.redhat.com/ubi10/*` name from the matching `ubi9/*` image. A yellow note in the
+terminal tells you. The commands stay the same, output says RHEL 9, and the checks accept both.
+The rewrite itself is the `prefix`/`location` feature of
+[registries.conf](https://github.com/containers/image/blob/main/docs/containers-registries.conf.5.md),
+the same feature you'd use to point a team at a Harbor proxy cache.
+
+On your own VM, the better fix is giving it the host CPU type (`-cpu host`, "host-passthrough",
+or Proxmox CPU type `host`). To try the fallback anywhere, run `sudo LAB_FORCE_UBI9=1 ./labctl start NN`.
+CI runs every scenario both ways.
 
 ## How it's tested
 

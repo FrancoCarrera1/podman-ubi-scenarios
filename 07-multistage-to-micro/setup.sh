@@ -12,18 +12,26 @@ if [ "$_lab_need" = 1 ]; then
     dnf install -y -q podman skopeo buildah jq curl
   fi
 fi
-# UBI 10 is built for x86-64-v3 (AVX2 etc.). On an older or masked x86 CPU every UBI 10
-# binary dies with "Fatal glibc error: CPU does not support x86-64-v3": say so up front.
-rm -f /tmp/.lab-cpu-warning
+# UBI 10 is built for x86-64-v3 (AVX2 etc.). On an older or masked x86 CPU (some Killercoda
+# hosts) every UBI 10 binary dies with "Fatal glibc error: CPU does not support x86-64-v3".
+# There, transparently serve every ubi10/* name from the matching ubi9/* image (x86-64-v2).
+_lab_ubi9=/etc/containers/registries.conf.d/00-lab-ubi9-fallback.conf
+_lab_old_cpu=0
 if [ "$(uname -m)" = x86_64 ]; then
-  for _f in avx2 bmi2 fma movbe; do
-    grep -qw "$_f" /proc/cpuinfo || { cat > /tmp/.lab-cpu-warning <<'W'
-WARNING: this machine's CPU does not support x86-64-v3 (no AVX2/BMI2/FMA/MOVBE).
-UBI 10 images will fail with "Fatal glibc error: CPU does not support x86-64-v3".
-Use a newer host (Haswell or later; on a VM, set the CPU type to "host"), or run on Apple Silicon.
+  for _f in avx2 bmi2 fma movbe; do grep -qw "$_f" /proc/cpuinfo || _lab_old_cpu=1; done
+fi
+if [ "$_lab_old_cpu" = 1 ] || [ "${LAB_FORCE_UBI9:-0}" = 1 ]; then
+  mkdir -p "${_lab_ubi9%/*}"
+  printf '[[registry]]\nprefix = "registry.access.redhat.com/ubi10"\nlocation = "registry.access.redhat.com/ubi9"\n' > "$_lab_ubi9"
+  cat > /tmp/.lab-cpu-warning <<'W'
+NOTE: this machine's CPU predates x86-64-v3, which UBI 10 requires.
+Podman now pulls the matching UBI 9 image whenever you ask for a ubi10/* one
+(see /etc/containers/registries.conf.d/00-lab-ubi9-fallback.conf).
+Type the commands as written. Output will say RHEL 9 instead of 10, and the checks accept both.
 W
-      cat /tmp/.lab-cpu-warning >&2; break; }
-  done
+  cat /tmp/.lab-cpu-warning >&2
+else
+  rm -f "$_lab_ubi9" /tmp/.lab-cpu-warning
 fi
 # lab_pull IMAGE...   pull images that are not already present (quietly)
 lab_pull() { for _i in "$@"; do podman image exists "$_i" || podman pull -q "$_i" >/dev/null; done; }

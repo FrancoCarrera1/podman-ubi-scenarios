@@ -28,6 +28,8 @@ jobs:
       fail-fast: false
       matrix:
         scenario: ${{ fromJson(needs.lint.outputs.scenarios) }}
+        # 9 = force the UBI 9 fallback that setup turns on for CPUs without x86-64-v3 (some Killercoda hosts)
+        ubi: ['10', '9']
     steps:
       - uses: actions/checkout@v4
       - name: scrub runner-user session env
@@ -40,5 +42,5 @@ jobs:
           sudo find /etc/environment.d -type f -exec sed -i '/XDG_/d' {} + 2>/dev/null || true
       - name: podman version
         run: podman --version && podman info --format '{{.Host.NetworkBackend}} cgroups={{.Host.CgroupsVersion}}'
-      - name: run ${{ matrix.scenario }}
-        run: sudo env "PATH=$PATH" tests/run.sh ${{ matrix.scenario }}
+      - name: run ${{ matrix.scenario }} (ubi${{ matrix.ubi }})
+        run: sudo env "PATH=$PATH" LAB_FORCE_UBI9=${{ matrix.ubi == '9' && '1' || '0' }} tests/run.sh ${{ matrix.scenario }}
